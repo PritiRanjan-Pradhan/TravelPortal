@@ -1,0 +1,56 @@
+/* Footer Styles */
+footer {
+  background-color: #212529;
+  border-top: 1px solid #343a40;
+  margin-top: auto;
+}
+
+footer h5 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+footer p {
+  color: #adb5bd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+footer ul li {
+  margin-bottom: 0.5rem;
+}
+
+footer a {
+  color: #adb5bd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+footer hr {
+  border-color: #495057;
+}
+
+footer .text-center {
+  color: #adb5bd;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer .col-md-4 {
+    margin-bottom: 2rem;
+  }
+
+  footer h5 {
+    font-size: 1.1rem;
+  }
+
+  footer p {
+    font-size: 0.9rem;
+  }
+}

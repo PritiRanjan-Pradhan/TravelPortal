@@ -1,0 +1,32 @@
+# Backend files
+backend/node_modules
+backend/.env
+backend/.env.local
+backend/dist
+backend/build
+
+# Frontend files
+frontend/node_modules
+frontend/build
+frontend/.env
+frontend/.env.local
+
+# Docker
+.dockerignore
+Dockerfile
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
