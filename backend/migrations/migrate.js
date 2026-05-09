@@ -3,10 +3,10 @@ const pool = require('../src/config/database');
 async function runMigrations() {
   try {
     console.log('🚀 Running database migrations...');
-
+    console.log(`Using Password:: ${process.env.DB_PASSWORD || 'travel_portal_db'}`);
     // Create users table
     await pool.query(`
-      CREATE TABLE IF NOT EXISTS users (
+      CREATE TABLE IF NOT EXISTS     (
         id UUID PRIMARY KEY,
         email VARCHAR(255) UNIQUE NOT NULL,
         password_hash VARCHAR(255) NOT NULL,

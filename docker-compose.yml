@@ -42,12 +42,12 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
-      - /app/node_modules
+      - backend_node_modules:/app/node_modules
     networks:
       - travel_network
-    command: npm run dev
+    command: sh -c "npm run migrate && npm run seed && npm run dev"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -58,22 +58,22 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://localhost:5000/api
     container_name: travel_portal_frontend
-    environment:
-      REACT_APP_API_URL: http://localhost:5000/api
     ports:
-      - "3000:3000"
+      - "3000:3000" # Maps host port 80 to container port 80
     depends_on:
-      - backend
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
+      backend:
+        condition: service_healthy
     networks:
       - travel_network
-    command: npm start
+    # No "command: npm start" needed as Nginx starts by default
 
 volumes:
   postgres_data:
+  backend_node_modules:
+  frontend_node_modules:
 
 networks:
   travel_network:
